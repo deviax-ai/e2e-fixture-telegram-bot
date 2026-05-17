@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  TELEGRAM_WEBHOOK_BASE_URL: "https://bot-telegram.deviax.local"
+  APP_VERSION: "dev"

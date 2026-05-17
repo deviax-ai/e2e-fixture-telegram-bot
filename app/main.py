@@ -16,7 +16,7 @@ log = logging.getLogger("e2e-fixture-telegram-bot")
 async def lifespan(app: FastAPI):
     cfg = settings_module.load()
     bot = bot_module.build_bot(cfg.bot_token)
-    loopback = f"http://127.0.0.1:{cfg.port}"
+    loopback = cfg.webhook_base_url
     dp = bot_module.build_dispatcher(loopback_base=loopback)
 
     app.state.settings = cfg
